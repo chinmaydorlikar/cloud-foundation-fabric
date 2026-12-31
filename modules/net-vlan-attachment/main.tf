@@ -152,11 +152,15 @@ resource "google_compute_router_peer" "default" {
   import_policies = try(var.bgp_peer.import_policies, null)
 
   dynamic "advertised_ip_ranges" {
-    for_each = var.bgp_peer != null ? try(var.bgp_peer.custom_advertise.ip_ranges, {}) : var.ipsec_gateway_ip_ranges
+    for_each = (
+      var.bgp_peer != null
+      ? try(var.bgp_peer.custom_advertise.ip_ranges, {})
+      : { for k, v in var.ipsec_gateway_ip_ranges : v => k }
+    )
     iterator = range
     content {
-      range       = range.value
-      description = range.key
+      range       = range.key
+      description = range.value
     }
   }
 

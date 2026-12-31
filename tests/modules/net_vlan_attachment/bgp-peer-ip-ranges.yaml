@@ -1,0 +1,125 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+values:
+  google_compute_interconnect_attachment.default:
+    admin_enabled: true
+    bandwidth: BPS_10G
+    candidate_cloud_router_ip_address: null
+    candidate_cloud_router_ipv6_address: null
+    candidate_customer_router_ip_address: null
+    candidate_customer_router_ipv6_address: null
+    candidate_subnets:
+    - 169.254.0.0/29
+    deletion_policy: DELETE
+    description: Test VLAN attachment.
+    effective_labels:
+      goog-terraform-provisioned: 'true'
+    encryption: NONE
+    interconnect: projects/my-project/global/interconnects/interconnect-a
+    ipsec_internal_addresses: null
+    l2_forwarding: []
+    labels: null
+    mtu: '1500'
+    name: vlan-attachment
+    params: []
+    project: my-project
+    region: europe-west8
+    router: router
+    subnet_length: null
+    terraform_labels:
+      goog-terraform-provisioned: 'true'
+    timeouts: null
+    type: DEDICATED
+    vlan_tag8021q: 1234
+  google_compute_router.unencrypted[0]:
+    bgp:
+    - advertise_mode: CUSTOM
+      advertised_groups: []
+      advertised_ip_ranges:
+      - description: router range
+        range: 10.255.255.0/24
+      asn: 65001
+      keepalive_interval: 20
+    deletion_policy: DELETE
+    description: null
+    encrypted_interconnect_router: null
+    md5_authentication_keys: []
+    name: router
+    ncc_gateway: null
+    network: projects/my-project/global/networks/default
+    params: []
+    project: my-project
+    region: europe-west8
+    timeouts: null
+  google_compute_router_interface.default[0]:
+    deletion_policy: DELETE
+    name: vlan-attachment-intf
+    private_ip_address: null
+    project: my-project
+    region: europe-west8
+    router: router
+    subnetwork: null
+    timeouts: null
+    vpn_tunnel: null
+  google_compute_router_peer.default[0]:
+    advertise_mode: CUSTOM
+    advertised_groups:
+    - ALL_SUBNETS
+    advertised_ip_ranges:
+    - description: peer range
+      range: 10.255.254.0/24
+    advertised_route_priority: null
+    custom_learned_ip_ranges: []
+    custom_learned_route_priority: null
+    deletion_policy: DELETE
+    enable: true
+    enable_ipv6: false
+    export_policies: null
+    import_policies: null
+    interface: vlan-attachment-intf
+    md5_authentication_key: []
+    name: vlan-attachment-peer
+    peer_asn: 65000
+    project: my-project
+    region: europe-west8
+    router: router
+    router_appliance_instance: null
+    timeouts: null
+    zero_advertised_route_priority: null
+    zero_custom_learned_route_priority: false
+  random_id.secret:
+    byte_length: 12
+    keepers: null
+    prefix: null
+
+counts:
+  google_compute_interconnect_attachment: 1
+  google_compute_router: 1
+  google_compute_router_interface: 1
+  google_compute_router_peer: 1
+  modules: 0
+  random_id: 1
+  resources: 5
+
+outputs:
+  attachment: __missing__
+  id: __missing__
+  md5_configuration: {}
+  name: vlan-attachment
+  pairing_key: __missing__
+  route_policies: {}
+  router: __missing__
+  router_interface: __missing__
+  router_name: router

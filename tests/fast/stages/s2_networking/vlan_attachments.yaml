@@ -395,8 +395,8 @@ values:
     advertised_groups:
     - ALL_SUBNETS
     advertised_ip_ranges:
-    - description: 10.0.0.0/8
-      range: internal
+    - description: internal
+      range: 10.0.0.0/8
     advertised_route_priority: null
     custom_learned_ip_ranges: []
     custom_learned_route_priority: null
@@ -464,8 +464,8 @@ values:
     advertised_groups:
     - ALL_SUBNETS
     advertised_ip_ranges:
-    - description: 10.0.0.0/8
-      range: internal
+    - description: internal
+      range: 10.0.0.0/8
     advertised_route_priority: null
     custom_learned_ip_ranges: []
     custom_learned_route_priority: null
